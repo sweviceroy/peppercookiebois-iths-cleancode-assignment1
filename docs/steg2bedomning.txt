@@ -1,0 +1,83 @@
+Steg 2 - Bedömning av befintliga tester
+Datum: 2026-12-10
+
+Sammanfattning
+- Totalt 12 tester i 3 testklasser: PricingTests (3), HelpersTests (3),
+  CrmServiceTests (6).
+- Vi körde dotnet test: 9 gröna och 3 röda.
+- De 3 röda är: Email_without_domain_is_invalid,
+  Search_finds_customer_by_name_in_any_case och
+  Add_gives_every_customer_a_unique_id.
+- Flera gröna tester är bra, men minst två låser in buggar som om de vore
+  korrekt beteende, och ett tredje befäster ett LSP-brott som "förväntat".
+
+PricingTests (3 tester) - alla gröna
+1. Standard_customer_pays_price_plus_vat (125)
+   Bra. Korrekt och tydlig.
+2. Premium_customer_gets_ten_percent_off_before_vat (112.5)
+   Bra. Låser nuvarande rabatt-före-moms.
+3. Vip_customer_pays_105_for_a_price_of_100 (105)
+   Tveksam. Testet är grönt men låser en inkonsekvent formel: VIP får 20 %
+   avdrag EFTER moms, medan Premium får rabatten FÖRE moms. Kan vara en bugg
+   vi vill rätta i steg 5 och då medvetet ändra testet.
+
+HelpersTests (3 tester) - 2 gröna, 1 röd
+4. Normal_email_is_valid
+   Bra.
+5. Email_with_only_at_sign_is_accepted  (GRÖN men FEL)
+   Låser in en bugg: "@" godkänns som giltig e-post. Borde vara ogiltig.
+   Detta test måste ändras när vi rättar IsValidEmail.
+6. Email_without_domain_is_invalid  (RÖD)
+   Korrekt förväntan. Avslöjar att IsValidEmail bara kollar Contains("@").
+   Faktisk körning: Expected False, Actual True.
+
+CrmServiceTests (6 tester) - 4 gröna (varav 2 tveksamma), 2 röda
+7. Search_finds_customer_by_company
+   OK, men testar bara företag (som söks skiftlägesoberoende), inte namn.
+8. Search_finds_customer_by_name_in_any_case  (RÖD)
+   Korrekt förväntan. Avslöjar att namn-sök är skiftlägeskänslig medan
+   företag-sök inte är det. Faktisk körning: samlingen var tom.
+9. Add_after_delete_gives_the_new_customer_id_3
+   Grön men missvisande/svag. Den passerar "av tur" och cementerar det
+   trasiga id-schemat (Count + 1), som ger dubblerade id:n. Namnet antyder
+   ett beteende som egentligen är en bugg.
+10. Add_gives_every_customer_a_unique_id  (RÖD)
+   Bra test. Avslöjar id-buggen på ett tydligt sätt.
+   Faktisk körning: Expected 3, Actual 2 (dubblerat id).
+11. Archiving_a_premium_customer_is_not_supported
+   Grön men tveksam. Den låser ett LSP-brott (PremiumCustomer.Archive
+   kastar NotSupportedException) som om det vore korrekt design. Vi bör
+   ifrågasätta beteendet i steg 3/5.
+12. Total_value_is_the_sum_of_all_deals (2230.3)
+   Bra, men skör: exakt jämförelse av double. Här råkar summan bli exakt
+   2230.3, men testet är känsligt för flyttal och borde hellre använda
+   tolerans.
+
+Övrigt som påverkar bedömningen
+- Testerna delar statisk Store. Konstruktorn nollställer bara sin egen klass.
+  [Collection("Store")] hjälper mot parallellkörning men löser inte att
+  delat globalt tillstånd gör testerna ordningsberoende. Fler service-test
+  måste läggas i samma collection, annars blir de flakiga.
+- Bygget varnar redan för noll-referens i Notes.razor(13): "Dereference of a
+  possibly null reference" - samma ställe som ger NullReferenceException i
+  appen.
+
+Vilka tester är bra?
+- 1, 2, 4, 7, 10 (och 12 med viss tvekan). Tydliga och relevanta.
+
+Vilka är fel eller låser in fel beteende?
+- 5 låser in en bugg (accepterar "@").
+- 9 är svag och befäster ett trasigt id-schema.
+- 11 befäster ett LSP-brott.
+- 8 och 10 är röda men korrekta - de fångar riktiga buggar.
+
+Vilka tester saknas?
+- Add: dubblett-e-post ska kasta fel; validering av namn/e-post (idag ingen).
+- Update: ogiltig e-post, tomt namn, och att Type/Status faktiskt uppdateras.
+- Delete: vad händer med kunders anteckningar (idag krasch i Anteckningar).
+- Search: tomt sökord, blandad skiftläge för både namn och företag.
+- Paginering: Take(9) vs sidnavigering som räknar med 10.
+- Notes: AddNote/DeleteNote och anteckning som pekar på raderad kund.
+- Stats: utdata/format samt sidoeffekten att den skriver till konsolen.
+- ExportCsv: format och escaping av specialtecken.
+- Pricing: okänd kundtyp (fallback) och avrundning/format.
