@@ -1,0 +1,17 @@
+Steg 1 - Lär känna appen
+Observationer efter att ha klickat runt i appen, innan koden öppnats.
+
+Datum: 2026-12-10
+Grupp: peppercookiebois
+
+1. Det finns ingen bekräftelse när man raderar en kund. Kunden försvinner direkt
+   och det går inte att ångra.
+
+2. Det går inte att återställa en kund som arkiverats. Arkiveringen verkar vara
+   envägs.
+
+3. Priserna visas i väldigt olika format. Råa decimaltal blandas med beräknade
+   priser, utan enhetlig valuta och avrundning.
+
+4. När man byter till Anteckningar fick jag ett unhandled exception
+   (NullReferenceException).
