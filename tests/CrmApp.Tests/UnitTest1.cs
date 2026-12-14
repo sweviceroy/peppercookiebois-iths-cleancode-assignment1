@@ -228,4 +228,14 @@ public class CrmServiceTests
         Assert.Throws<InvalidOperationException>(
             () => _svc.Update(customer));
     }
+
+    [Fact]
+    public void Delete_removes_only_the_selected_customer()
+    {
+        _svc.Delete(1);
+
+        Assert.Null(_svc.GetById(1));
+        Assert.NotNull(_svc.GetById(2));
+        Assert.Single(_svc.GetAll());
+    }
 }
