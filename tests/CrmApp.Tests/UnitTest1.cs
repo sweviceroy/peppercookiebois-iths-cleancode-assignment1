@@ -178,4 +178,26 @@ public class CrmServiceTests
 
         Assert.Null(result);
     }
+
+    [Fact]
+    public void Update_changes_existing_customer_details()
+    {
+        var customer = new Customer
+        {
+            Id = 1,
+            Name = "Anna Andersson",
+            Email = "anna@nyttforetag.test",
+            Company = "Nytt Företag AB",
+            DealValue = 2000
+        };
+
+        _svc.Update(customer);
+        var result = _svc.GetById(customer.Id);
+
+        Assert.NotNull(result);
+        Assert.Equal(customer.Name, result.Name);
+        Assert.Equal(customer.Email, result.Email);
+        Assert.Equal(customer.Company, result.Company);
+        Assert.Equal(customer.DealValue, result.DealValue);
+    }
 }
