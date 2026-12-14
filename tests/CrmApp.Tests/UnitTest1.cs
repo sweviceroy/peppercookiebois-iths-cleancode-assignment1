@@ -170,4 +170,12 @@ public class CrmServiceTests
         Assert.Throws<InvalidOperationException>(
             () => _svc.Add(customer));
     }
+
+    [Fact]
+    public void GetById_returns_null_when_customer_does_not_exist()
+    {
+        var result = _svc.GetById(999);
+
+        Assert.Null(result);
+    }
 }
