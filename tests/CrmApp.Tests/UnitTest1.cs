@@ -214,4 +214,18 @@ public class CrmServiceTests
         Assert.Throws<InvalidOperationException>(
             () => _svc.Update(customer));
     }
+
+    [Fact]
+    public void Update_throws_when_name_is_empty()
+    {
+        var customer = new Customer
+        {
+            Id = 1,
+            Name = "",
+            Email = "anna@example.test"
+        };
+
+        Assert.Throws<InvalidOperationException>(
+            () => _svc.Update(customer));
+    }
 }
