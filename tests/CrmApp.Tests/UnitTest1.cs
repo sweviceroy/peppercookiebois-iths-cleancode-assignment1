@@ -157,4 +157,17 @@ public class CrmServiceTests
         Assert.Equal(customer.Name, result.Name);
         Assert.Equal(customer.Email, result.Email);
     }
+
+    [Fact]
+    public void Add_throws_when_email_already_exists()
+    {
+        var customer = new Customer
+        {
+            Name = "Cecilia",
+            Email = "anna@example.test"
+        };
+
+        Assert.Throws<InvalidOperationException>(
+            () => _svc.Add(customer));
+    }
 }
