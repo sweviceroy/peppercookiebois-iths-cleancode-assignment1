@@ -33,6 +33,16 @@ public class PricingTests
 
         Assert.Equal(105, result);
     }
+
+    [Fact]
+    public void Unknown_customer_type_pays_standard_price()
+    {
+        var customer = new Customer { Type = "Unknown" };
+
+        var result = Pricing.Calc(customer, 100);
+
+        Assert.Equal(125, result);
+    }
 }
 
 public class HelpersTests
