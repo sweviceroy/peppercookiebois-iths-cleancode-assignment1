@@ -315,4 +315,30 @@ public class CrmServiceTests
         Assert.Equal(note.Due, result.Due);
         Assert.Equal(1, result.Id);
     }
+
+    [Fact]
+    public void DeleteNote_removes_only_the_selected_note()
+    {
+        var firstNote = new Note
+        {
+            CustomerId = 1,
+            Text = "Följ upp offert"
+        };
+
+        var secondNote = new Note
+        {
+            CustomerId = 2,
+            Text = "Boka möte"
+        };
+
+        _svc.AddNote(firstNote);
+        _svc.AddNote(secondNote);
+
+        _svc.DeleteNote(firstNote.Id);
+
+        var result = Assert.Single(_svc.GetNotes());
+
+        Assert.Equal(secondNote.Id, result.Id);
+        Assert.Equal(secondNote.Text, result.Text);
+    }
 }
