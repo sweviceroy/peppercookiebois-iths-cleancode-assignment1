@@ -247,4 +247,14 @@ public class CrmServiceTests
         var customer = Assert.Single(result);
         Assert.Equal(1, customer.Id);
     }
+
+    [Fact]
+    public void Search_returns_all_customers_when_query_is_empty()
+    {
+        var result = _svc.Search("");
+
+        Assert.Equal(2, result.Count);
+        Assert.Contains(result, c => c.Id == 1);
+        Assert.Contains(result, c => c.Id == 2);
+    }
 }
