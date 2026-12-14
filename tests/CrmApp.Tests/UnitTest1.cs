@@ -265,4 +265,15 @@ public class CrmServiceTests
 
         Assert.Empty(result);
     }
+
+    [Fact]
+    public void Archive_sets_customer_status_to_archived()
+    {
+        _svc.Archive(1);
+
+        var customer = _svc.GetById(1);
+
+        Assert.NotNull(customer);
+        Assert.Equal("Arkiverad", customer.Status);
+    }
 }
