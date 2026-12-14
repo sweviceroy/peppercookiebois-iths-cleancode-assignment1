@@ -200,4 +200,18 @@ public class CrmServiceTests
         Assert.Equal(customer.Company, result.Company);
         Assert.Equal(customer.DealValue, result.DealValue);
     }
+
+    [Fact]
+    public void Update_throws_when_email_is_invalid()
+    {
+        var customer = new Customer
+        {
+            Id = 1,
+            Name = "Anna Exempel",
+            Email = "anna.example.test"
+        };
+
+        Assert.Throws<InvalidOperationException>(
+            () => _svc.Update(customer));
+    }
 }
