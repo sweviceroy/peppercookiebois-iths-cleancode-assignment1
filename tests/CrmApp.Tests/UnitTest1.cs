@@ -238,4 +238,13 @@ public class CrmServiceTests
         Assert.NotNull(_svc.GetById(2));
         Assert.Single(_svc.GetAll());
     }
+
+    [Fact]
+    public void Search_finds_correct_customer_by_name()
+    {
+        var result = _svc.Search("Anna");
+
+        var customer = Assert.Single(result);
+        Assert.Equal(1, customer.Id);
+    }
 }
