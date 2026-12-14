@@ -276,4 +276,23 @@ public class CrmServiceTests
         Assert.NotNull(customer);
         Assert.Equal("Arkiverad", customer.Status);
     }
+
+    [Fact]
+    public void Archive_allows_customer_with_premium_type()
+    {
+        var customer = new Customer
+        {
+            Name = "Johanna",
+            Email = "johanna@example.test",
+            Type = "Premium"
+        };
+
+        _svc.Add(customer);
+        _svc.Archive(customer.Id);
+
+        var result = _svc.GetById(customer.Id);
+
+        Assert.NotNull(result);
+        Assert.Equal("Arkiverad", result.Status);
+    }
 }
