@@ -140,4 +140,21 @@ public class CrmServiceTests
 
         Assert.Equal(2230.3, total);
     }
+
+    [Fact]
+    public void Add_saves_customer_and_can_be_retrieved()
+    {
+        var customer = new Customer
+        {
+            Name = "Cecilia",
+            Email = "cecilia@example.test"
+        };
+
+        _svc.Add(customer);
+        var result = _svc.GetById(customer.Id);
+
+        Assert.NotNull(result);
+        Assert.Equal(customer.Name, result.Name);
+        Assert.Equal(customer.Email, result.Email);
+    }
 }
