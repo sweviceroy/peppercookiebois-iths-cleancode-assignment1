@@ -10,6 +10,8 @@ Sammanfattning
   Add_gives_every_customer_a_unique_id.
 - Flera gröna tester är bra, men minst två låser in buggar som om de vore
   korrekt beteende, och ett tredje befäster ett LSP-brott som "förväntat".
+- Tester som låser felaktigt beteende kan fortfarande vara användbara
+  som karakteriseringstester inför refaktoreringen.
 
 PricingTests (3 tester) - alla gröna
 1. Standard_customer_pays_price_plus_vat (125)
@@ -63,13 +65,13 @@ CrmServiceTests (6 tester) - 4 gröna (varav 2 tveksamma), 2 röda
   appen.
 
 Vilka tester är bra?
-- 1, 2, 4, 7, 10 (och 12 med viss tvekan). Tydliga och relevanta.
+- 1, 2, 4, 6, 7, 8, 10 (och 12 med viss tvekan). Tydliga och relevanta.
 
 Vilka är fel eller låser in fel beteende?
+- 3 låser en potentiellt felaktig prisregel.
 - 5 låser in en bugg (accepterar "@").
 - 9 är svag och befäster ett trasigt id-schema.
 - 11 befäster ett LSP-brott.
-- 8 och 10 är röda men korrekta - de fångar riktiga buggar.
 
 Vilka tester saknas?
 - Add: dubblett-e-post ska kasta fel; validering av namn/e-post (idag ingen).
@@ -81,3 +83,18 @@ Vilka tester saknas?
 - Stats: utdata/format samt sidoeffekten att den skriver till konsolen.
 - ExportCsv: format och escaping av specialtecken.
 - Pricing: okänd kundtyp (fallback) och avrundning/format.
+- Add: en ny kund sparas och går att hämta.
+- GetById: ett okänt ID returnerar null.
+- Update: namn, e-post, företag och dealvärde uppdateras korrekt.
+- Delete: rätt kund tas bort utan att andra kunder påverkas.
+- Search: sökning på namn med matchande skiftläge hittar rätt kund.
+- Search: sökning utan träff returnerar en tom lista.
+- Archive: en vanlig kund får status "Arkiverad".
+- Archive: en vanlig Customer med Type = "Premium" kan arkiveras.
+- Helpers: e-post utan @ nekas.
+- GetTotalValue: en tom kundlista ger totalt dealvärde 0.
+- Notes: anteckningar ska inte kunna få dubbla ID:n.
+- Notes: anteckningar som förfaller idag markeras som försenade.
+- Archive: Premium-kunder behandlas inkonsekvent vid arkivering.
+- Save: appen visar "Sparat!" även när sparandet misslyckats.
+- Sortering: Visa alla återställer vald sortering.

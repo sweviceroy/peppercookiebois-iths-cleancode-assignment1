@@ -15,3 +15,11 @@ Grupp: peppercookiebois
 
 4. När man byter till Anteckningar fick jag ett unhandled exception
    (NullReferenceException).
+
+5. Det finns inget val att sortera efter id men det är default.
+
+6. När man klickar på Visa alla så ändras sorteringen tillbaks till id.
+
+7. Unhandled error när man försöker arkivera 2 kunder (Bo och Erik)
+
+8. Det visas bara 9 kunder per sida och nästa sida börjar på 11 så den tionde visas inte.
