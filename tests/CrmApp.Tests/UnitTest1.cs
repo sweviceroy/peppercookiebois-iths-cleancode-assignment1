@@ -257,4 +257,12 @@ public class CrmServiceTests
         Assert.Contains(result, c => c.Id == 1);
         Assert.Contains(result, c => c.Id == 2);
     }
+
+    [Fact]
+    public void Search_returns_empty_list_when_no_customer_matches()
+    {
+        var result = _svc.Search("Unknown");
+
+        Assert.Empty(result);
+    }
 }
