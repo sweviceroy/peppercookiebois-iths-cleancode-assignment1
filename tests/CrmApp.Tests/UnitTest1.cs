@@ -64,6 +64,12 @@ public class HelpersTests
     {
         Assert.False(Helpers.IsValidEmail("anna@"));
     }
+
+    [Fact]
+    public void Email_without_at_sign_is_invalid()
+    {
+        Assert.False(Helpers.IsValidEmail("anna.example.test"));
+    }
 }
 
 [Collection("Store")]
