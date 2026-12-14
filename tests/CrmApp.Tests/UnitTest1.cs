@@ -295,4 +295,24 @@ public class CrmServiceTests
         Assert.NotNull(result);
         Assert.Equal("Arkiverad", result.Status);
     }
+
+    [Fact]
+    public void AddNote_saves_note_and_can_be_retrieved()
+    {
+        var note = new Note
+        {
+            CustomerId = 1,
+            Text = "Följ upp offert",
+            Due = new DateTime(2026, 12, 20)
+        };
+
+        _svc.AddNote(note);
+
+        var result = Assert.Single(_svc.GetNotes());
+
+        Assert.Equal(note.CustomerId, result.CustomerId);
+        Assert.Equal(note.Text, result.Text);
+        Assert.Equal(note.Due, result.Due);
+        Assert.Equal(1, result.Id);
+    }
 }
